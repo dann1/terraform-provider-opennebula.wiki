@@ -90,7 +90,7 @@ resource "opennebula_group" "group" {
 
 
 #Create a VNET using $vm_count
-resource "opennebula_vnet" "vnet" { 
+resource "opennebula_virtual_network" "vnet" { 
     name = "${var.master_vnet}" 
     permissions = "660" 
     gid = "${opennebula_group.group.id}" 
@@ -102,7 +102,7 @@ resource "opennebula_vnet" "vnet" {
     ip_start = "172.16.100.101" 
     dns = "172.16.100.1" 
     gateway = "172.16.100.1" 
-    security_groups = [ "${opennebula_secgroup.baseruleset.id}"] 
+    security_groups = [ "${opennebula_security_group.baseruleset.id}"] 
     clusters = [{ 
         id = 0 
     }] 
@@ -110,7 +110,7 @@ resource "opennebula_vnet" "vnet" {
 
 
 #Create basic VMs using the image and vnet we're reserving, along with our cloud-init user-data
-resource "opennebula_vm" "demo" {
+resource "opennebula_virtual_machine" "demo" {
   count = "${var.vm_count}"
   name = "tfdemo${count.index + 1}"
 
@@ -137,12 +137,12 @@ resource "opennebula_vm" "demo" {
 
   nic {
     model = "virtio-pci-net"
-    network_id = "${opennebula_vnet.vnet.id}"
+    network_id = "${opennebula_virtual_network.vnet.id}"
   }
 }
 
 #A basic Security Group which will allow port 22 and ICMP in and all protocols out
-resource "opennebula_secgroup" "baseruleset" {
+resource "opennebula_security_group" "baseruleset" {
     name = "terrasec"
     description = "my description"
     rule {
@@ -175,7 +175,7 @@ resource "opennebula_image" "goldimage" {
 
 #Print out the IP addresses that OpenNebula assigned to our VMs
 output "vm_ips" {
-  value = "${join(",",opennebula_vm.demo.*.ip)}"
+  value = "${join(",",opennebula_virtual_machine.demo.*.ip)}"
 }
 ```
 
