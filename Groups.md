@@ -60,22 +60,36 @@ The **opennebula_group** resource accepts the following parameters:
 Create a group with some quotas
 
 ```php
-resource "opennebula_group" "group" { 
-    name = "terraform" 
-    description = "${data.template_file.grptpl.rendered}" 
-    delete_on_destruction = true 
-    quotas { 
-        datastore = [{ 
-            datastore_id = 1 
-            images = 3 
-            size = 10000 
-        }] 
-        vm { 
-            cpu = 3 
-            running_cpu = 3 
-            memory = 2048 
-            running_memory = 2048 
-        } 
-    } 
-} 
+data "template_file" "grptpl" {
+  template = "${file("group_template.txt")}"
+}
+
+resource "opennebula_group" "group" {
+    name = "terraform"
+    template = "${data.template_file.grptpl.rendered}"
+    delete_on_destruction = true
+    quotas {
+        datastore = [{
+            datastore_id = 1
+            images = 3
+            size = 10000
+        }]
+        vm {
+            cpu = 3
+            running_cpu = 3
+            memory = 2048
+            running_memory = 2048
+        }
+    }
+}
+```
+
+with `group_template.txt` file with Sunstone information:
+```php
+SUNSTONE = [
+  DEFAULT_VIEW = "cloud",
+  GROUP_ADMIN_DEFAULT_VIEW = "groupadmin",
+  GROUP_ADMIN_VIEWS = "cloud,groupadmin",
+  VIEWS = "cloud"
+]
 ```
