@@ -5,7 +5,7 @@
 If it is not already the case, you need to install Terraform first.
 Follow this [link](https://learn.hashicorp.com/terraform/getting-started/install)
 
-**/!\ Note: The provider has been developed and tested with Terraform 0.11**
+**/!\ Note: The provider has been developed and tested with Terraform 0.12**
 
 ## Get the code
 
