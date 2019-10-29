@@ -23,16 +23,15 @@ The **opennebula_virtual_data_center** resource accepts the following parameters
 Create a VDC
 
 ```php
-resource "opennebula_virtual_data_center" "vdc" { 
-    name = "terravdc" 
-    group_ids = ["${opennebula_group.group.id}"] 
-    delete_on_destruction = true 
-    zones = [ { 
-        id = 0 
-        host_ids = [0, 1] 
-        datastore_ids = [0, 1, 2] 
-        vnet_ids = ["${opennebula_virtual_network.vnet.id}"] 
-        cluster_ids = [0, 100] 
-    } ] 
+resource "opennebula_virtual_data_center" "vdc" {
+    name = "terravdc"
+    group_ids = ["${opennebula_group.group.id}"]
+    zones {
+        id = 0
+        host_ids = [0, 1]
+        datastore_ids = [0, 1, 2]
+        vnet_ids = ["${opennebula_virtual_network.vnet.id}"]
+        cluster_ids = [0, 100]
+    }
 }
 ```
