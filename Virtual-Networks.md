@@ -67,17 +67,17 @@ resource "opennebula_virtual_network" "vnet" {
     physical_device = "eth0" 
     type = "fw"                                                          
     mtu = 1500 
-    ar = [ {
-         ar_type = "IP4",
-         size = 16 
-         ip4 = "172.16.100.101" 
-    } ]
+    ar {
+      ar_type = "IP4",
+      size = 16 
+      ip4 = "172.16.100.101" 
+    }
     dns = "172.16.100.1" 
     gateway = "172.16.100.1"                                             
     security_groups = [ "${opennebula_security_group.ssh.id}"] 
-    clusters = [{  
+    clusters {  
         id = 0 
-    }] 
+    }
 } 
 ```
 
