@@ -16,8 +16,8 @@ The code is written in Golang. You must have an environment setup to compile go 
 ### Compilation
 
 1. Get the code of the OpenNebula provider.
-2. Get provider dependencies
-`repopath$ dep init`
+2. Get provider dependencies (It uses go module now)
+`repopath$ go get`
 
 3. Compile:
 `repopath$ go build -o terraform-provider-opennebula`
