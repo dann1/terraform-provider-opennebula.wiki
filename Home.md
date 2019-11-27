@@ -5,7 +5,11 @@ In addition to the README, this wiki adds more details on how to use the provide
 
 ### How to use this provider ?
 
-[Directions](How-to) to install the provider.
+The provider is official in Terraform. So the only action to do is to install Terraform and that's it. You can use the OpenNebula provider like any other official Provider.
+
+The official repository is now: https://github.com/terraform-providers/terraform-provider-opennebula 
+
+[Directions](How-to) to compile the provider.
 
 ### OpenNebula Provider Parameters
 
