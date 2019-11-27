@@ -1,4 +1,4 @@
-# How to use provider
+# How to compile provider
 
 ## Install Terraform
 
@@ -15,14 +15,12 @@ The code is written in Golang. You must have an environment setup to compile go 
 
 ### Compilation
 
-1. Get the code of the OpenNebula provider.
+1. Get the code of the OpenNebula provider https://github.com/terraform-providers/terraform-provider-opennebula
 2. Get provider dependencies (It uses go module now)
 `repopath$ go get`
 
 3. Compile:
 `repopath$ go build -o terraform-provider-opennebula`
-
-**Warning: this provider is a "Third party" provider. It must follow this [rules](https://www.terraform.io/docs/configuration/providers.html#third-party-plugins) for the binary name.**
 
 ## Use it
 
